@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import staff.*;
 
 public abstract class AudiovisualContent {
-    
+     //Attributes 
     private String id;
     private String title;
     private String synopsis;
@@ -17,6 +17,7 @@ public abstract class AudiovisualContent {
     private String originalLanguage;
     private ArrayList<Actor> cast;
     
+     //Constructors
     public AudiovisualContent(){
         this.id = "";
         this.title = "";
@@ -118,13 +119,13 @@ public abstract class AudiovisualContent {
         return this.cast;
     }
   
-    // OTHERS
+    //Unique methods
     
     public void addCast(Actor actor){
         this.cast.add(actor);
     }
     
-    // OVERRIDE
+    //toString
     
     @Override
     public String toString(){

@@ -4,11 +4,13 @@ import java.util.ArrayList;
 import pooproyect.Validation;
 
 public class Actor extends Person{
+    //Attributes 
    private String agency;
    private int actedMovies;
    private boolean isVoiceActor;
    private ArrayList<String> awards;
    
+   //Constructors
    public Actor(){
        this.agency = "";
        this.actedMovies = 0;
@@ -22,6 +24,8 @@ public class Actor extends Person{
        this.setIsVoiceActor(isVoiceActor);
        this.awards = new ArrayList<>();
    }
+   
+   //SETS
    public final void setAgency(String agency){
        Validation.validateText(agency);
        this.agency = agency;
@@ -33,6 +37,8 @@ public class Actor extends Person{
    public final void setIsVoiceActor(boolean isVoiceActor){
        this.isVoiceActor = isVoiceActor;
    }
+   
+   // GETS
    public String getAgency(){
        return this.agency;
    }
@@ -42,18 +48,37 @@ public class Actor extends Person{
    public boolean getIsVoiceActor(){
        return this.isVoiceActor;
    }
+   
+    //Unique methods
    public void addAwards(String awards){
        this.awards.add(awards);
    }
+   
+   public double getActorRating(){
+        // Ejemplo: calificación basada en películas y premios
+        int awardsCount = awards.size();
+        if (actedMovies == 0) return 0;
+        return (awardsCount * 2.0 + actedMovies) / 10;
+    }
+       
+   //toString
    @Override
    public String toString(){
        String str = super.toString() + "\nAgency: " + this.getAgency() + "\nActed movies: " + this.getActedMovies() + "\nIs he a voice actor? " + this.getIsVoiceActor();
        return str;
    }
+   
+    //Abstract method overwritten
    @Override
    public String showTitle(){
-       String str = "\nActor: " + this.getName();
-       return str;
+       int xp = this.getYearsExperience();
+           if (xp <= 3) {
+        return "Actor Principiante";
+    } else if (xp <= 7) {
+        return "Actor Profesional";
+    } else {
+        return "Actor Estrella";
+    }
    }
    @Override
     public double calculateSalary(){
@@ -62,10 +87,5 @@ public class Actor extends Person{
         double voiceBonus = isVoiceActor ? 1000 : 0;
         return getSalary() + (actedMovies * bonusPerMovie) + voiceBonus;
     }
-    public double getActorRating(){
-        // Ejemplo: calificación basada en películas y premios
-        int awardsCount = awards.size();
-        if (actedMovies == 0) return 0;
-        return (awardsCount * 2.0 + actedMovies) / 10;
-    }
+
 }

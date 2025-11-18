@@ -5,10 +5,12 @@ import pooproyect.Validation;
 import staff.Director;
 
 public abstract class Serie extends AudiovisualContent{
+     //Attributes 
     private int seasons;
     private int chapters;
     private double averageChapterDuration;
    
+    //Constructors
     public Serie(){
     this.seasons = 0;
     this.chapters = 0;
@@ -20,6 +22,8 @@ public abstract class Serie extends AudiovisualContent{
         this.setChapters(chapters);
         this.setAverageChapterDuration(averageChapterDuration);
     }
+    
+    //SETTERS 
     public final void setSeasons(int seasons){
         Validation.validatePositiveNumber(seasons);
         this.seasons = seasons;
@@ -32,6 +36,8 @@ public abstract class Serie extends AudiovisualContent{
         Validation.validatePositiveDouble(averageChapterDuration);
         this.averageChapterDuration = averageChapterDuration;
     }
+    
+     // GETTERS
     public int getSeasons(){
         return this.seasons;
     }
@@ -42,16 +48,18 @@ public abstract class Serie extends AudiovisualContent{
         return this.averageChapterDuration;
     }
 
+    //toString
     @Override
     public String toString(){
         String str = super.toString() + "\nNumber of seasons: " + this.seasons + "\nNumber of chapters: " + this.chapters + 
                     "\nAverage of chapter duration: " + this.averageChapterDuration;
         return str;
     }
-
+    
+    //Abstract methods heredated
     @Override
     public double calculateTotalDuration() {
-        double a = 0;
+        double a = (this.getAverageChapterDuration() * this.getSeasons() * this.getChapters())/60;
         return a;
     }
 

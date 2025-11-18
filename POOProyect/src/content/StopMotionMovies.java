@@ -1,13 +1,17 @@
 
 package content;
 
+import interfaces.StopMotion;
 import pooproyect.Validation;
 import staff.Director;
 
-public class StopMotionMovies extends Movie {
+public class StopMotionMovies extends Movie implements StopMotion{
+     // Attributes
     private int fps;
     private String technique;
     private String dimension;
+    
+     //Constructors
     
     public StopMotionMovies(){
         this.fps = 0;
@@ -36,8 +40,8 @@ public class StopMotionMovies extends Movie {
         this.dimension = dimension;
     }
     
-    // GETTERS 
-    
+     // GETTERS 
+     
     public int getFps(){
         return this.fps;
     }
@@ -47,12 +51,14 @@ public class StopMotionMovies extends Movie {
     public String getDimension(){
         return this.dimension;
     }
-    // TOSTRING
+     // TOSTRING
     @Override
     public String toString(){
         String str = super.toString() + "\nFps: " + this.getFps() + "\nTechnique: " + this.getTechnique() + "\nDimension: " + this.getDimension();
         return str;
     }
+    
+     //Abstract method overwritten
     @Override
 public double calculateProductionBudget() {
     double fpsCost = fps * 2000;
@@ -67,5 +73,13 @@ public double calculateProductionBudget() {
 
     return fpsCost + timeCost + techniqueCost;
 }
-
+     //Implements methods 
+    @Override
+    public boolean isHighFrameRate(){
+   return this.getFps() > 12;
+}
+    @Override
+    public  int calculateFramesPerHour(){
+    return this.getFps() * 3600;
+    }
 }

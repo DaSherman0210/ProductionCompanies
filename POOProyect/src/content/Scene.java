@@ -4,11 +4,12 @@ package content;
 import pooproyect.Validation;
 
 public class Scene {
-    
+    //Attributes 
     private String id;
     private double duration;
     private String description;
     
+    //Constructors
     public Scene(){
         this.id = "";
         this.duration = 0;
@@ -52,7 +53,7 @@ public class Scene {
         return this.description;
     }
     
-    // OVERRIDES
+     //toString
     @Override
     public String toString(){
         String res = "Id: " +  this.getId() + "\n Duration: " + this.getDuration() + "\n Description: " + this.getDescription();

@@ -4,6 +4,8 @@ import pooproyect.Validation;
 import staff.*;
 
 public abstract class Movie extends AudiovisualContent{
+    
+     //Attributes 
     private int oscarsWon;
     private double earnings;
     private double duration;
