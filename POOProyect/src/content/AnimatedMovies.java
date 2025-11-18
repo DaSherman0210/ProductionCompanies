@@ -4,11 +4,16 @@ import java.util.ArrayList;
 import pooproyect.Validation;
 import staff.Animator;
 import staff.Director;
+import interfaces.Animated;
 
-public class AnimatedMovies extends Movie{
+public class AnimatedMovies extends Movie implements Animated{
+    
+    // Attributes
     private String renderEngine;
     private String dimension;
     private ArrayList<Animator> animators;
+    
+    //Constructors
     
 public AnimatedMovies(){
     this.renderEngine = "";
@@ -23,7 +28,7 @@ public AnimatedMovies(String id, String title, String synopsis,String releaseDat
     this.animators = new ArrayList<>();
 }     
 
-// SETTERS
+     // SETTERS
 
 public final void setRenderEngine(String renderEngine){
     Validation.validateText(renderEngine);
@@ -35,7 +40,7 @@ public final void setDimension(String dimension){
     this.dimension = dimension;
 }    
 
-// Getters
+     // Getters
 
 public String getRenderEngine(){
     return this.renderEngine;
@@ -44,11 +49,11 @@ public String getRenderEngine(){
 public String getDimension(){
     return this.dimension;
 }
-
+     //Unique methods 
 public void addAnimator(Animator animator){
     this.animators.add(animator);
 }
-  
+     //toString
 @Override
 public String toString(){
     String str = super.toString() + "\nRender engine: " + this.getRenderEngine() + "\nDimension: " + this.getDimension();
@@ -57,7 +62,7 @@ public String toString(){
     }
     return str;
 }
-
+     //Abstract method overwritten
     @Override
 public double calculateProductionBudget() {
     double baseCost = animators.size() * 30000;
@@ -69,5 +74,33 @@ public double calculateProductionBudget() {
     }
 
     return baseCost + timeCost + dimensionCost;
+}
+
+     //Implements methods 
+@Override
+ public void showAnimators(){
+if (this.animators != null && !this.animators.isEmpty()) {
+        System.out.println("Lista de Animadores:");
+        for (Animator a : this.animators) {
+            System.out.println(a.toString()); 
+        }
+    } else {
+        System.out.println("No hay animadores registrados para esta producción.");
+    }
+
+}
+ @Override
+public String searchAnimatorsByName(String name) {
+    if (this.animators == null || this.animators.isEmpty()) {
+        return "La lista de animadores está vacía.";
+    }
+
+    for (Animator animator : this.animators) {
+        if (animator.getName().equalsIgnoreCase(name)) { 
+            return "Animador encontrado: " + animator.toString();
+        }
+    }
+
+    return "Animador con el nombre '" + name + "' no encontrado.";
 }
 }

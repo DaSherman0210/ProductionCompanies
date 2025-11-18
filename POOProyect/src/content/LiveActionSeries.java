@@ -1,12 +1,17 @@
 
 package content;
 
+import interfaces.LiveAction;
 import java.util.ArrayList;
 import staff.Director;
 
-public class LiveActionSeries extends Serie{
+public class LiveActionSeries extends Serie implements LiveAction{
+    
+     //Attributes
     private boolean scriptSupervisor;
     private ArrayList<String> locations;
+    
+     //Constructors
     
 public LiveActionSeries(){
     this.scriptSupervisor = true;
@@ -17,16 +22,19 @@ super(id, title, synopsis, releaseDate, genre, director, rating, originalLanguag
  this.setScriptSupervisor(scriptSupervisor);
  this.locations = new ArrayList<>();
 }
+     // SETTERS
 public final void setScriptSupervisor(boolean scriptSupervisor){
     this.scriptSupervisor = scriptSupervisor;
 }
+     // GETTERS
 public boolean getScriptSupervisor(){
     return this.scriptSupervisor;
 }
-public void addLocations(String locations){
-    
+     //Unique methods 
+public void addLocations(String location){
+    this.locations.add(location);
 }    
-    
+     //toString
 @Override    
 public String toString(){
     String str = super.toString() + "\nWas there a scriptSupervisor: " + this.scriptSupervisor;
@@ -35,11 +43,31 @@ public String toString(){
     }
     return str;
 }    
-
+     //Abstract method overwritten
+   @Override
+    public double calculateProductionBudget(){
+    double baseCost = this.getCast().size() * 5000;
+    double seasonsCost = this.getSeasons() * 20000;
+    double totalLocationCost = this.locations.size() * 2500;
+    double scriptSupervisorCost = 0.0;
+    if (this.scriptSupervisor) { scriptSupervisorCost = 1000;}
+    double totalBudget = baseCost + seasonsCost + totalLocationCost + scriptSupervisorCost;
+  
+    return totalBudget;
+    }
+    //Implements methods
     @Override
-    public double calculateProductionBudget() {
-        double a = 0;
-        return a;
+    public int getLogisticalComplexity(){
+    int complexityIndex = 0;
+
+    if (this.locations != null) {
+        complexityIndex += this.locations.size() * 10;
+    }
+    
+    if (this.getScriptSupervisor()) {
+        complexityIndex += 50;
+    }
+    return complexityIndex;
     }
     
 }    

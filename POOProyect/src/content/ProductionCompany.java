@@ -5,13 +5,14 @@ import pooproyect.Validation;
 import java.util.ArrayList;
 
 public class ProductionCompany {
-    
+     //Attributes 
     private String id;  
     private String name;
     private String country;
     private String foundationDate;
     private ArrayList<AudiovisualContent> audiovisualContent;
     
+    //Constructors
     public ProductionCompany(){
         this.id = "";
         this.name = "";
@@ -66,13 +67,13 @@ public class ProductionCompany {
         return this.foundationDate;
     }
     
-    // OTHERS
+    //Unique methods 
     
     public void addAudioVisualContent(AudiovisualContent audiovisualContent){
         this.audiovisualContent.add(audiovisualContent);
     }
     
-    // OVERRIDE
+     //toString
     
     @Override
     

@@ -5,12 +5,13 @@ import pooproyect.Validation;
 import staff.*;
 
 public class Documentary extends AudiovisualContent{
-    
+     //Attributes
     private String type;
     private String topic;
     private int scenes;
     private Scene mainScene;
     
+     //Constructors
     public Documentary (){
         this.type = "";
         this.topic = "";
@@ -65,7 +66,7 @@ public class Documentary extends AudiovisualContent{
         return this.mainScene;
     }
     
-    // OVERRIDE
+    //toString
     
     @Override
     public String toString(){
@@ -74,6 +75,7 @@ public class Documentary extends AudiovisualContent{
         return res;
     }
     
+     //Abstract method overwritten
     @Override
     public double calculateTotalDuration(){
         double totalDuration = this.scenes * this.mainScene.getDuration();

@@ -3,6 +3,7 @@ package staff;
 import pooproyect.Validation;
 
 public abstract class Person {
+    //Attributes 
     private String id;
     private String name;
     private int age;
@@ -12,6 +13,7 @@ public abstract class Person {
     private double salary;
     private int yearsExperience;
     
+     //Constructors
     public Person(){
         this.id = "";
         this.name = "";
@@ -32,6 +34,8 @@ public abstract class Person {
         this.setSalary(salary);
         this.setYearsExperience(yearsExperience);
     }
+    
+      //SETS
     public final void setId(String id){
         Validation.validateTextNumbers(id);
         this.id = id;
@@ -64,6 +68,8 @@ public abstract class Person {
         Validation.validatePositiveNumber(yearsExperience);
         this.yearsExperience = yearsExperience;
     }
+    
+    // GETS
     public String getId(){
         return this.id;
     }
@@ -88,6 +94,8 @@ public abstract class Person {
     public int getYearsExperience(){
         return this.yearsExperience;
     }
+    
+    //toString
     @Override
     public String toString(){
         String str = "Id: " + this.getId() + "\nName: " + this.getName() + "\nAge: " + this.getAge() + "\nNationality: " + this.getNationality() + 
@@ -95,6 +103,8 @@ public abstract class Person {
                 "\nYears of experience: " + this.getYearsExperience();
         return str;
     }
+    
+    //Abstract methods 
     public abstract String showTitle();
     public abstract double calculateSalary();
 }

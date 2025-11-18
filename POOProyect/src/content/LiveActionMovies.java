@@ -3,9 +3,10 @@ package content;
 
 import java.util.ArrayList;
 import staff.Director;
+import interfaces.LiveAction;
 
-public class LiveActionMovies extends Movie{
-    //Attrubites 
+public class LiveActionMovies extends Movie implements LiveAction{
+    //Attributes 
     private boolean scriptSupervisor;
     private ArrayList<String> locations;
     
@@ -49,8 +50,28 @@ public class LiveActionMovies extends Movie{
     //Abstract method overwritten
     @Override
     public double calculateProductionBudget(){
-    double a = 0;
-    return a;
+    double baseCost = this.getCast().size() * 5000;
+    double earningsContribution = this.getEarnings() * 0.10;
+    double totalLocationCost = this.locations.size() * 2500;
+    double scriptSupervisorCost = 0.0;
+    if (this.scriptSupervisor) { scriptSupervisorCost = 1000;}
+    double totalBudget = baseCost + earningsContribution + totalLocationCost + scriptSupervisorCost;
+  
+    return totalBudget;
     }
     
+     //Implements methods 
+       @Override
+    public int getLogisticalComplexity(){
+    int complexityIndex = 0;
+
+    if (this.locations != null) {
+        complexityIndex += this.locations.size() * 10;
+    }
+    
+    if (this.getScriptSupervisor()) {
+        complexityIndex += 50;
+    }
+    return complexityIndex;
+    }
 }
